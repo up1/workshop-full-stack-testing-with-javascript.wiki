@@ -19,5 +19,11 @@ cicd-postgres-1   postgres:13   "docker-entrypoint.s…"   postgres   7 seconds 
 $export BACKEND_PORT=5001
 $docker compose build backend
 $docker compose up -d backend
+
 $docker compose ps
+NAME              IMAGE          COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+cicd-backend-1    cicd-backend   "docker-entrypoint.s…"   backend    37 seconds ago   Up 7 seconds (healthy)    0.0.0.0:5001->5000/tcp
+cicd-postgres-1   postgres:13    "docker-entrypoint.s…"   postgres   42 minutes ago   Up 42 minutes (healthy)   0.0.0.0:5432->5432/tcp
 ```
+List of URLs
+* http://localhost:5001/health
