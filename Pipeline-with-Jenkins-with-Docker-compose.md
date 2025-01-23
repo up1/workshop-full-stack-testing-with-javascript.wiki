@@ -1,0 +1,23 @@
+# Pipeline with Jenkins with Docker compose
+
+## 0. Clone project
+```
+$git clone git@github.com:up1/workshop-full-stack-testing-with-javascript.git demo01
+$cd demo01
+```
+
+## 1. Create database and initial data for test
+```
+$docker compose up -d postgres
+$docker compose ps
+NAME              IMAGE         COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+cicd-postgres-1   postgres:13   "docker-entrypoint.s…"   postgres   7 seconds ago   Up 7 seconds (healthy)   0.0.0.0:5432->5432/tcp
+```
+
+## 2. Create Backend service
+```
+$export BACKEND_PORT=5001
+$docker compose build backend
+$docker compose up -d backend
+$docker compose ps
+```
