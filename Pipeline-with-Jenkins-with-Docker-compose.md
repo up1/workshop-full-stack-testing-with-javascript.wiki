@@ -27,3 +27,10 @@ cicd-postgres-1   postgres:13    "docker-entrypoint.s…"   postgres   42 minute
 ```
 List of URLs
 * http://localhost:5001/health
+
+## 3. Backend testing with postman
+```
+$docker compose up backend_test --abort-on-container-exit --build
+```
+
+Report file in folder `postman-test-report/`
