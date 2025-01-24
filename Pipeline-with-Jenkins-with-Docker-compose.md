@@ -36,6 +36,7 @@ Report file in folder `postman-test-report/`
 
 ## 4. Create Frontend service
 ```
+$docker compose down
 $export FRONTEND_PORT=3000
 $docker compose build frontend
 $docker compose up -d frontend
