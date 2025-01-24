@@ -1,6 +1,6 @@
 # Pipeline with Jenkins with Docker compose
 
-## 0. Clone project
+## 0. Clone or download project
 ```
 $git clone git@github.com:up1/workshop-full-stack-testing-with-javascript.git demo01
 $cd demo01
@@ -32,5 +32,28 @@ List of URLs
 ```
 $docker compose up backend_test --abort-on-container-exit --build
 ```
-
 Report file in folder `postman-test-report/`
+
+## 4. Create Frontend service
+```
+$export FRONTEND_PORT=3000
+$docker compose build frontend
+$docker compose up -d frontend
+
+$docker compose ps
+NAME              IMAGE           COMMAND                  SERVICE    CREATED         STATUS                 PORTS
+cicd-backend-1    cicd-backend    "docker-entrypoint.s…"   backend    1 hours ago     Up 1 hours (healthy)   0.0.0.0:5001->5000/tcp
+cicd-frontend-1   cicd-frontend   "/docker-entrypoint.…"   frontend   5 seconds ago   Up 3 seconds           0.0.0.0:3000->80/tcp
+cicd-postgres-1   postgres:13     "docker-entrypoint.s…"   postgres   1 hours ago     Up 1 hours (healthy)   0.0.0.0:5432->5432/tcp
+```
+
+List of URLs
+* http://localhost:3000
+
+
+## 5. Frontend testing with playwright
+```
+$docker compose up frontend_test --abort-on-container-exit --build
+```
+
+Report file in folder `frontend-test-report/`
