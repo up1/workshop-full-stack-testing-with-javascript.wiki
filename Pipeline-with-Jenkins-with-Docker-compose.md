@@ -57,3 +57,9 @@ $docker compose up frontend_test --abort-on-container-exit --build
 ```
 
 Report file in folder `frontend-test-report/`
+
+## 6. Delete all resources
+```
+$docker compose down
+$docker volume prune
+```
