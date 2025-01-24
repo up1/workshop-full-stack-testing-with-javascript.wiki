@@ -49,6 +49,9 @@ cicd-postgres-1   postgres:13     "docker-entrypoint.s…"   postgres   1 hours 
 
 List of URLs
 * http://localhost:3000
+* Login with
+  * user=demo1
+  * password=n0te$App!23
 
 
 ## 5. Frontend testing with playwright
